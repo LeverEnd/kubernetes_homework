@@ -1,6 +1,8 @@
-from flask import Flask, request
+from flask import Flask, requests
 import time
 import threading
+import os
+import requests
 
 app = Flask(__name__)
 
@@ -36,13 +38,13 @@ def load_generator():
   def send_request():
     try:
       response = requests.get(f"{backend_url}/api/compute?seconds={compute_duration}", timeout=30)
-      print(f"{response.status_code}, flush=True")
+      print(f"{response.status_code}", flush=True)
     except Exception as e:
       print(f"Error: {e}", flush=True)
 
   while True:
     threads = []
-    for request in range(concurrent_requests):
+    for req in range(concurrent_requests):
       thread = threading.Thread(target=send_request)
       thread.start()
       threads.append(thread)
