@@ -20,7 +20,7 @@ spec:
           value: "load-generator"
         envFrom:
         - configMapRef:
-          name: load-generator-config
+            name: load-generator-config
         image: {{.Values.python.image.repository}}:{{.Values.python.image.tag}}
         resources:
           requests:

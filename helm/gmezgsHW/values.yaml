@@ -23,7 +23,7 @@ nginx:
   replicas: 1
   service:
     type: NodePort
-    nodePort: 30555
+    nodePort: 32555
     port: 80
     targetPort: 80
   resources:

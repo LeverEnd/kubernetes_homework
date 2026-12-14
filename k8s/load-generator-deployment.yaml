@@ -20,7 +20,7 @@ spec:
           value: "load-generator"
         envFrom:
         - configMapRef:
-          name: load-generator-config
+            name: load-generator-config
         image: leverend/gmezgs-image:1.0
         resources:
           requests:
