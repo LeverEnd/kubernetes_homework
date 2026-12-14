@@ -1,0 +1,38 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: python-backend
+  namespace: {{.Release.Namespace}}
+spec:
+  replicas: {{.Values.python.replicas}}
+  selector:
+    matchLabels:
+      app: gmezgs-backend
+  template:
+    metadata:
+      labels:
+        app: gmezgs-backend
+    spec:
+      containers:
+      - name: backend
+        env:
+        - name: APP_MODE
+          value: "server"
+        image: {{.Values.python.image.repository}}:{{.Values.python.image.tag}}
+        resources:
+          requests:
+            memory: "{{.Values.python.resources.requests.memory}}"
+            cpu: "{{.Values.python.resources.requests.cpu}}"
+          limits:
+            memory: "{{.Values.python.resources.limits.memory}}"
+            cpu: "{{.Values.python.resources.limits.cpu}}"
+        ports:
+        - containerPort: {{.Values.python.service.targetPort}}
+        readinessProbe:
+          httpGet:
+            path: /health
+            port: {{.Values.python.service.targetPort}}
+        livenessProbe:
+          httpGet:
+            path: /health
+            port: {{.Values.python.service.targetPort}}

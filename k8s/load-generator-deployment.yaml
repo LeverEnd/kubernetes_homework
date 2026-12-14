@@ -1,0 +1,31 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: python-load-generator
+  namespace: gmezgs
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: gmezgs-load-generator
+  template:
+    metadata:
+      labels:
+        app: gmezgs-load-generator
+    spec:
+      containers:
+      - name: load-generator
+        env:
+        - name: APP_MODE
+          value: "load-generator"
+        envFrom:
+        - configMapRef:
+          name: load-generator-config
+        image: gmezgs-image:1.0
+        resources:
+          requests:
+            memory: "64Mi"
+            cpu: "50m"
+          limits:
+            memory: "128Mi"
+            cpu: "200m"

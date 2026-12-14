@@ -1,0 +1,38 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: python-backend
+  namespace: gmezgs
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: gmezgs-backend
+  template:
+    metadata:
+      labels:
+        app: gmezgs-backend
+    spec:
+      containers:
+      - name: backend
+        env:
+        - name: APP_MODE
+          value: "server"
+        image: gmezgs-image:1.0
+        resources:
+          requests:
+            memory: "128Mi"
+            cpu: "100m"
+          limits:
+            memory: "256Mi"
+            cpu: "500m"
+        ports:
+        - containerPort: 5000
+        readinessProbe:
+          httpGet:
+            path: /health
+            port: 5000
+        livenessProbe:
+          httpGet:
+            path: /health
+            port: 5000

@@ -1,0 +1,46 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: nginx-configmap
+  namespace: gmezgs
+data:
+  nginx.conf: |
+    server {
+      listen 80;
+
+      location / {
+        root /usr/share/nginx/html;
+        index index.html;
+      }
+
+      location /api/message {
+        proxy_pass http://python-backend:8080/api/message;
+      }
+
+      location /api/info {
+        proxy_pass http://python-backend:8080/api/info;
+      }
+
+      location /api/compute {
+        proxy_pass http://python-backend:8080/api/compute;
+      }
+
+      location /health {
+        proxy_pass http://python-backend:8080/health;
+      }
+    }
+  index.html: |
+    <!DOCTYPE html>
+    <html>
+    <head>
+        <title>Kubernetes homework</title>
+    </head>
+    <body>
+        <h1>Kubernetes homework</h1>
+        <ul>
+            <li><a href="/api/message">Message</a></li>
+            <li><a href="/api/info">Backend Info</a></li>
+            <li><a href="/api/compute?seconds=3">Compute (3s)</a></li>
+        </ul>
+    </body>
+    </html>
