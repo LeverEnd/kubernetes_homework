@@ -36,7 +36,7 @@ def load_generator():
   def send_request():
     try:
       response = requests.get(f"{backend_url}/api/compute?seconds={compute_duration}", timeout=30)
-      print(f"{response.status_code}, flush=True)
+      print(f"{response.status_code}, flush=True")
     except Exception as e:
       print(f"Error: {e}", flush=True)
 
