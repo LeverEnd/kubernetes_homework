@@ -1,6 +1,6 @@
 python:
   image:
-    repository: gmezgs-image
+    repository: leverend/gmezgs-image
     tag: "1.0"
   replicas: 2
   service:

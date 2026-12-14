@@ -18,7 +18,7 @@ spec:
         env:
         - name: APP_MODE
           value: "server"
-        image: gmezgs-image:1.0
+        image: leverend/gmezgs-image:1.0
         resources:
           requests:
             memory: "128Mi"
