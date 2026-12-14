@@ -10,7 +10,7 @@ def message():
 
 @app.route('/api/info')
 def info():
-  return {"hostname": os.getenv("HOSTNAME", "Unknown"), "version": "os.getenv("VERSION", "1.0")"}
+  return {"hostname": os.getenv("HOSTNAME", "Unknown"), "version": os.getenv("VERSION", "1.0")}
 
 @app.route('/api/compute')
 def compute():
