@@ -1,6 +1,7 @@
 FROM python
 
 ENV APP_MODE=server
+ENV VERSION=2.0
 WORKDIR /app
 
 COPY requirements.txt ./

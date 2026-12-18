@@ -14,19 +14,19 @@ data:
       }
 
       location /api/message {
-        proxy_pass http://python-backend:8080/api/message;
+        proxy_pass http://python-backend:{{.Values.python.service.port}}/api/message;
       }
 
       location /api/info {
-        proxy_pass http://python-backend:8080/api/info;
+        proxy_pass http://python-backend:{{.Values.python.service.port}}/api/info;
       }
 
       location /api/compute {
-        proxy_pass http://python-backend:8080/api/compute;
+        proxy_pass http://python-backend:{{.Values.python.service.port}}/api/compute;
       }
 
       location /health {
-        proxy_pass http://python-backend:8080/health;
+        proxy_pass http://python-backend:{{.Values.python.service.port}}/health;
       }
     }
   index.html: |

@@ -8,7 +8,7 @@ app = Flask(__name__)
 
 @app.route('/api/message')
 def message():
-  return {"message": "Hello from Python!", "application": "Kubernetes homework"}
+  return {"message": "Hello from Python V2!", "application": "Kubernetes homework"}
 
 @app.route('/api/info')
 def info():
